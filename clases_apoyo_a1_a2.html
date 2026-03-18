@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1–A2 English Support Classes | ALTE Scale</title>
+<meta name="description" content="Progressive A1-A2 English support classes with ALTE diagnostic test, multiple choice, fill-in-the-blank and sentence formation exercises.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#fdf8f0 0%,#eef6f8 50%,#f5f0ff 100%);color:#1a2332;min-height:100vh}
+.container{max-width:920px;margin:0 auto;padding:20px}
+header{text-align:center;padding:40px 20px 30px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(237,248,250,.92));border-radius:20px;margin-bottom:30px;border:1px solid rgba(13,148,136,.15);box-shadow:0 8px 32px rgba(90,63,214,.08)}
+header h1{font-size:2.1em;font-weight:800;background:linear-gradient(135deg,#5a3fd6,#0d9488);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+header p{color:#555;margin-top:8px;font-size:1.05em}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:25px}
+.nav-tab{padding:10px 18px;border:2px solid rgba(90,63,214,.2);border-radius:12px;background:rgba(255,255,255,.8);cursor:pointer;font-weight:600;font-size:.88em;color:#5a3fd6;transition:all .3s;font-family:'Inter',sans-serif}
+.nav-tab:hover,.nav-tab.active{background:linear-gradient(135deg,#5a3fd6,#7c5ce8);color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 4px 15px rgba(90,63,214,.3)}
+.nav-tab.locked{opacity:.5;pointer-events:none;color:#999;border-color:#ddd}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{background:rgba(255,255,255,.88);border-radius:16px;padding:25px;margin-bottom:20px;border:1px solid rgba(13,148,136,.12);box-shadow:0 4px 20px rgba(0,0,0,.04);backdrop-filter:blur(10px);animation:fadeIn .4s ease}
+.card h2{font-size:1.4em;color:#5a3fd6;margin-bottom:5px}
+.card h3{font-size:1.1em;color:#0d9488;margin:20px 0 12px;padding-bottom:6px;border-bottom:2px solid rgba(13,148,136,.1)}
+.card p.desc{color:#666;margin-bottom:15px;line-height:1.6}
+.section-label{display:inline-block;padding:4px 14px;border-radius:20px;font-size:.75em;font-weight:700;margin-bottom:12px}
+.label-mc{background:rgba(90,63,214,.1);color:#5a3fd6}
+.label-fb{background:rgba(13,148,136,.1);color:#0d9488}
+.label-sn{background:rgba(217,95,36,.1);color:#d95f24}
+.question-block{background:rgba(245,240,255,.45);border-radius:12px;padding:18px;margin-bottom:15px;border-left:4px solid #5a3fd6;transition:border-color .3s}
+.question-block.type-fb{border-left-color:#0d9488}
+.question-block.type-sn{border-left-color:#d95f24}
+.question-block p.q-text{font-weight:600;margin-bottom:12px;font-size:1em;line-height:1.5}
+.options{display:flex;flex-direction:column;gap:8px}
+.option-btn{padding:10px 15px;border:2px solid rgba(90,63,214,.12);border-radius:10px;background:rgba(255,255,255,.9);cursor:pointer;text-align:left;font-size:.95em;transition:all .25s;font-family:'Inter',sans-serif;display:block;width:100%}
+.option-btn:hover{border-color:#5a3fd6;background:rgba(90,63,214,.04)}
+.option-btn.selected{border-color:#5a3fd6;background:rgba(90,63,214,.08);font-weight:600}
+.option-btn.correct{border-color:#0d9488!important;background:rgba(13,148,136,.12)!important;color:#0d7a70;font-weight:600}
+.option-btn.incorrect{border-color:#e74c3c!important;background:rgba(231,76,60,.06)!important;color:#c0392b;text-decoration:line-through}
+.answer-reveal{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;font-size:.9em;line-height:1.6}
+.answer-reveal.show{display:block}
+.answer-reveal.right{background:rgba(13,148,136,.08);color:#0d7a70;border:1px solid rgba(13,148,136,.18)}
+.answer-reveal.wrong{background:rgba(231,76,60,.06);color:#c0392b;border:1px solid rgba(231,76,60,.12)}
+.btn{display:inline-block;padding:12px 28px;border:none;border-radius:12px;font-weight:700;font-size:.95em;cursor:pointer;transition:all .3s;font-family:'Inter',sans-serif}
+.btn-primary{background:linear-gradient(135deg,#5a3fd6,#7c5ce8);color:#fff;box-shadow:0 4px 15px rgba(90,63,214,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(90,63,214,.4)}
+.btn-teal{background:linear-gradient(135deg,#0d9488,#2dd4bf);color:#fff;box-shadow:0 4px 15px rgba(13,148,136,.3)}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,148,136,.4)}
+.btn-show{background:rgba(90,63,214,.08);color:#5a3fd6;border:2px solid rgba(90,63,214,.15);padding:8px 16px;font-size:.82em;margin-top:8px}
+.btn-show:hover{background:rgba(90,63,214,.15)}
+.result-box{text-align:center;padding:30px;border-radius:16px;margin:20px 0}
+.result-box h3{font-size:1.5em;margin-bottom:10px}
+.result-box .level{font-size:2em;font-weight:800;margin:10px 0}
+.result-box .score{font-size:1.1em;color:#555}
+.progress-bar{width:100%;height:8px;background:rgba(90,63,214,.1);border-radius:4px;margin:15px 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#5a3fd6,#0d9488);border-radius:4px;transition:width .5s ease}
+.chart-container{background:rgba(245,240,255,.4);border-radius:14px;padding:16px;margin:12px 0;border:1px solid rgba(90,63,214,.1)}
+.grammar-chart{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;margin:0}
+.grammar-chart th{background:linear-gradient(135deg,#5a3fd6,#7c5ce8);color:#fff;padding:10px 14px;font-size:.85em;text-align:left}
+.grammar-chart td{padding:9px 14px;border-bottom:1px solid rgba(0,0,0,.05);font-size:.85em;line-height:1.5}
+.grammar-chart tr:nth-child(even){background:rgba(90,63,214,.03)}
+.grammar-chart tr:hover{background:rgba(90,63,214,.06)}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.75em;font-weight:700}
+.badge-a1{background:rgba(45,212,191,.15);color:#0d9488}
+.badge-a2{background:rgba(90,63,214,.12);color:#5a3fd6}
+.badge-a1a2,.badge-a1-a2{background:rgba(217,95,36,.1);color:#d95f24}
+.tip-box{background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.15);border-radius:10px;padding:14px 18px;margin:14px 0;font-size:.9em;color:#0d7a70;line-height:1.7}
+.score-counter{position:sticky;top:10px;z-index:10;background:rgba(255,255,255,.95);border-radius:12px;padding:10px 20px;text-align:center;border:1px solid rgba(90,63,214,.15);box-shadow:0 4px 15px rgba(0,0,0,.06);margin-bottom:20px;backdrop-filter:blur(10px)}
+.fill-input{border:none;border-bottom:2px solid #5a3fd6;background:transparent;padding:4px 8px;font-size:.95em;font-family:'Inter',sans-serif;width:140px;color:#5a3fd6;font-weight:600;outline:none;transition:border-color .3s}
+.fill-input:focus{border-bottom-color:#0d9488}
+.fill-input.correct-input{border-bottom-color:#0d9488;color:#0d7a70}
+.fill-input.incorrect-input{border-bottom-color:#e74c3c;color:#c0392b}
+footer{text-align:center;padding:30px;color:#999;font-size:.85em}
+@media(max-width:600px){header h1{font-size:1.5em}.nav-tab{padding:8px 12px;font-size:.78em}.card{padding:18px}.container{padding:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>📚 A1–A2 English Support Classes</h1>
+<p>Progressive Lessons · ALTE Diagnostic Test · Interactive Exercises</p>
+</header>
+<nav class="nav-tabs" id="navTabs"></nav>
+<main id="mainContent"></main>
+<footer>© 2026 · A1–A2 English Support Classes · ALTE Scale</footer>
+</div>
+<script src="clases_data.js"></script>
+<script src="clases_app.js"></script>
+</body>
+</html>
