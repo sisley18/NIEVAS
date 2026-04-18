@@ -9,6 +9,82 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#fdf8f0 0%,#eef6f8 50%,#f5f0ff 100%);color:#1a2332;min-height:100vh}
+
+/* ===== LOGIN OVERLAY ===== */
+#loginOverlay{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#3b2a8a 0%,#5a3fd6 45%,#0d9488 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+#loginBox{
+  background:rgba(255,255,255,.97);
+  border-radius:24px;
+  padding:44px 40px 36px;
+  width:100%;max-width:400px;
+  box-shadow:0 24px 64px rgba(0,0,0,.3);
+  text-align:center;
+  animation:loginFadeIn .5s ease;
+}
+@keyframes loginFadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+#loginBox .login-logo{
+  font-size:2.8em;margin-bottom:6px;
+}
+#loginBox h2{
+  font-size:1.5em;font-weight:800;
+  background:linear-gradient(135deg,#5a3fd6,#0d9488);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:4px;
+}
+#loginBox .login-sub{
+  color:#888;font-size:.88em;margin-bottom:28px;
+}
+.login-field{
+  margin-bottom:16px;text-align:left;
+}
+.login-field label{
+  display:block;font-size:.8em;font-weight:700;color:#5a3fd6;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;
+}
+.login-field input{
+  width:100%;padding:12px 16px;
+  border:2px solid rgba(90,63,214,.18);border-radius:12px;
+  font-size:.97em;font-family:'Inter',sans-serif;
+  outline:none;transition:border-color .25s;background:#fafafa;
+  color:#1a2332;
+}
+.login-field input:focus{border-color:#5a3fd6;background:#fff;}
+#loginError{
+  color:#e74c3c;font-size:.85em;font-weight:600;
+  margin-bottom:12px;display:none;
+  background:rgba(231,76,60,.08);border-radius:8px;padding:8px 12px;
+}
+#loginBtn{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,#5a3fd6,#0d9488);
+  color:#fff;border:none;border-radius:14px;
+  font-size:1em;font-weight:700;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:all .3s;
+  box-shadow:0 6px 20px rgba(90,63,214,.35);
+  margin-top:4px;
+}
+#loginBtn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(90,63,214,.45);}
+.login-footer{
+  color:#bbb;font-size:.78em;margin-top:20px;
+}
+
+/* ===== LOGOUT BTN ===== */
+#logoutBtn{
+  display:none;
+  position:fixed;top:14px;right:18px;z-index:1000;
+  background:linear-gradient(135deg,#5a3fd6,#0d9488);
+  color:#fff;border:none;border-radius:10px;
+  padding:8px 18px;font-size:.82em;font-weight:700;
+  cursor:pointer;font-family:'Inter',sans-serif;
+  box-shadow:0 4px 14px rgba(90,63,214,.3);
+  transition:all .25s;
+}
+#logoutBtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(90,63,214,.4);}
+/* ======================== */
 .container{max-width:920px;margin:0 auto;padding:20px}
 header{text-align:center;padding:40px 20px 30px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(237,248,250,.92));border-radius:20px;margin-bottom:30px;border:1px solid rgba(13,148,136,.15);box-shadow:0 8px 32px rgba(90,63,214,.08)}
 header h1{font-size:2.1em;font-weight:800;background:linear-gradient(135deg,#5a3fd6,#0d9488);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -74,7 +150,31 @@ footer{text-align:center;padding:30px;color:#999;font-size:.85em}
 </style>
 </head>
 <body>
-<div class="container">
+
+<!-- ===== LOGIN OVERLAY ===== -->
+<div id="loginOverlay">
+  <div id="loginBox">
+    <div class="login-logo">🔐</div>
+    <h2>English Classes · Las Nievas</h2>
+    <p class="login-sub">Acceso restringido · Ingresar credenciales</p>
+    <div class="login-field">
+      <label for="loginUser">Usuario</label>
+      <input type="text" id="loginUser" placeholder="usuario" autocomplete="username" />
+    </div>
+    <div class="login-field">
+      <label for="loginPass">Contraseña</label>
+      <input type="password" id="loginPass" placeholder="contraseña" autocomplete="current-password" />
+    </div>
+    <div id="loginError">⚠️ Usuario o contraseña incorrectos.</div>
+    <button id="loginBtn" onclick="doLogin()">Ingresar →</button>
+    <p class="login-footer">© 2026 · St. Mary's · Las Nievas</p>
+  </div>
+</div>
+
+<!-- ===== LOGOUT BUTTON ===== -->
+<button id="logoutBtn" onclick="doLogout()">🔓 Cerrar sesión</button>
+
+<div class="container" id="appContainer" style="display:none">
 <header>
 <h1>📚 A1–A2 English Support Classes</h1>
 <p>Progressive Lessons · ALTE Diagnostic Test · Interactive Exercises</p>
@@ -83,7 +183,55 @@ footer{text-align:center;padding:30px;color:#999;font-size:.85em}
 <main id="mainContent"></main>
 <footer>© 2026 · A1–A2 English Support Classes · ALTE Scale</footer>
 </div>
+
 <script src="clases_data.js"></script>
 <script src="clases_app.js"></script>
+<script>
+// ===== AUTH =====
+const VALID_USER = 'cecidos';
+const VALID_PASS = 'cecidos';
+
+function checkSession() {
+  if (sessionStorage.getItem('nievas_auth') === 'ok') {
+    showApp();
+  }
+}
+
+function showApp() {
+  document.getElementById('loginOverlay').style.display = 'none';
+  document.getElementById('appContainer').style.display = 'block';
+  document.getElementById('logoutBtn').style.display = 'block';
+}
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value.trim();
+  const err = document.getElementById('loginError');
+  if (u === VALID_USER && p === VALID_PASS) {
+    sessionStorage.setItem('nievas_auth', 'ok');
+    err.style.display = 'none';
+    showApp();
+  } else {
+    err.style.display = 'block';
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginPass').focus();
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('nievas_auth');
+  location.reload();
+}
+
+// Allow Enter key to submit
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.getElementById('loginOverlay').style.display !== 'none') {
+    doLogin();
+  }
+});
+
+checkSession();
+// ================
+</script>
 </body>
 </html>

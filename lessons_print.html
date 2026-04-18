@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A1–A2 English — Full Colour Printable Handout</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:12mm 12mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1a2332;background:#fff;padding:16px 24px;line-height:1.5;font-size:12.5px;
+  -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+.print-btn{display:block;margin:0 auto 16px;padding:12px 36px;background:linear-gradient(135deg,#5a3fd6,#7c5ce8);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:1em;cursor:pointer;font-family:'Inter',sans-serif;box-shadow:0 4px 15px rgba(90,63,214,.3)}
+.print-btn:hover{transform:translateY(-2px)}
+
+/* COVER */
+.cover{text-align:center;padding:28px 20px;background:linear-gradient(135deg,#ede9fe 0%,#ccfbf1 50%,#fef3c7 100%);border-radius:16px;margin-bottom:16px;border:2px solid #5a3fd6}
+.cover h1{font-size:1.8em;font-weight:800;background:linear-gradient(135deg,#5a3fd6,#0d9488);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cover p{color:#555;font-size:.95em;margin-top:6px}
+
+/* LESSON */
+.lesson{page-break-before:always;margin-top:6px}
+.lesson:first-of-type{page-break-before:avoid}
+
+/* Colour-coded headers per lesson type */
+.lesson-header{padding:12px 16px;border-radius:12px;margin-bottom:10px;color:#fff}
+.lh-purple{background:linear-gradient(135deg,#5a3fd6,#7c5ce8)}
+.lh-teal{background:linear-gradient(135deg,#0d9488,#2dd4bf)}
+.lh-orange{background:linear-gradient(135deg,#d95f24,#f59e0b)}
+.lh-rose{background:linear-gradient(135deg,#e11d48,#f472b6)}
+.lh-indigo{background:linear-gradient(135deg,#4338ca,#818cf8)}
+.lh-emerald{background:linear-gradient(135deg,#059669,#34d399)}
+.lesson-header h2{font-size:1.15em;margin:0}
+.lesson-header .badge{display:inline-block;background:rgba(255,255,255,.3);padding:2px 10px;border-radius:12px;font-size:.72em;font-weight:700;margin-right:6px}
+.lesson-header p{font-size:.82em;opacity:.9;margin-top:2px}
+
+/* CHART */
+.section-title{font-size:.92em;font-weight:700;margin:10px 0 6px;padding:4px 10px;border-radius:6px;display:inline-block}
+.st-chart{background:#ede9fe;color:#5a3fd6}
+.st-theory{background:#ccfbf1;color:#0d7a70}
+.st-exercises{background:#fef3c7;color:#92400e}
+.chart-wrap{margin:4px 0 10px;border:1.5px solid #c4b5fd;border-radius:10px;overflow:hidden}
+.chart-wrap table{width:100%;border-collapse:collapse;font-size:.8em}
+.chart-wrap th{background:linear-gradient(135deg,#5a3fd6,#7c5ce8);color:#fff;padding:6px 9px;text-align:left;font-size:.8em}
+.chart-wrap td{padding:5px 9px;border-bottom:1px solid rgba(90,63,214,.08);line-height:1.4}
+.chart-wrap tr:nth-child(even){background:rgba(139,92,246,.06)}
+.chart-wrap tr:nth-child(odd){background:rgba(255,255,255,.5)}
+
+/* THEORY */
+.theory-box{background:linear-gradient(135deg,#ecfdf5,#f0fdfa);border:1.5px solid #6ee7b7;border-radius:8px;padding:9px 13px;margin:4px 0 10px;font-size:.86em;color:#065f46;line-height:1.55}
+
+/* QUESTIONS */
+.q-block{border-left:4px solid;border-radius:0 8px 8px 0;padding:7px 11px;margin-bottom:6px;page-break-inside:avoid}
+.qc-purple{background:rgba(237,233,254,.5);border-color:#7c3aed}
+.qc-teal{background:rgba(204,251,241,.4);border-color:#0d9488}
+.qc-orange{background:rgba(254,243,199,.4);border-color:#d97706}
+.qc-rose{background:rgba(255,228,230,.4);border-color:#e11d48}
+.qc-indigo{background:rgba(224,231,255,.4);border-color:#4f46e5}
+.qc-emerald{background:rgba(209,250,229,.4);border-color:#059669}
+.q-block .qtext{font-weight:600;font-size:.88em;margin-bottom:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.opt{font-size:.83em;display:flex;align-items:center;gap:4px;padding:2px 0}
+.opt .circ{width:13px;height:13px;border-radius:50%;border:2px solid #7c3aed;flex-shrink:0}
+.opt .lt{font-weight:700;color:#5a3fd6;min-width:14px}
+
+/* ANSWER KEY */
+.answer-key{page-break-before:always;margin-top:16px}
+.answer-key h2{text-align:center;font-size:1.2em;margin-bottom:12px;padding:10px;background:linear-gradient(135deg,#0d9488,#2dd4bf);color:#fff;border-radius:10px}
+.key-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.key-lesson{margin-bottom:6px;border:1px solid #c4b5fd;border-radius:8px;padding:6px 10px;background:rgba(237,233,254,.3)}
+.key-lesson h3{font-size:.82em;color:#5a3fd6;margin-bottom:3px;font-weight:700}
+.ki{font-size:.8em;padding:2px 4px;display:flex;gap:4px}
+.ki .kn{font-weight:700;color:#5a3fd6;min-width:16px}
+.ki .ka{font-weight:700;color:#0d9488}
+.ki .ke{color:#555}
+.footer{text-align:center;color:#999;font-size:.72em;margin-top:12px;border-top:1px solid #e5e7eb;padding-top:6px}
+@media print{.print-btn{display:none!important}body{padding:0}}
+</style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+<div class="cover">
+  <h1>📚 A1–A2 English Support Classes</h1>
+  <p>Complete Full-Colour Handout — All 13 Lessons · Grammar Charts · Theory · Exercises</p>
+</div>
+<div id="content"></div>
+<div class="answer-key" id="answerKey">
+  <h2>🔑 Answer Key — All Lessons</h2>
+  <div class="key-grid" id="keyGrid"></div>
+</div>
+<div class="footer">© 2026 · A1–A2 English Support Classes · Full Colour Handout</div>
+
+<script src="clases_data.js"></script>
+<script>
+const L='ABCDEFGH';
+const headerColors=['lh-purple','lh-teal','lh-orange','lh-rose','lh-indigo','lh-emerald'];
+const qColors=['qc-purple','qc-teal','qc-orange','qc-rose','qc-indigo','qc-emerald'];
+const ct=document.getElementById('content');
+const kg=document.getElementById('keyGrid');
+
+LESSONS.forEach((les,li)=>{
+  const ci=li%headerColors.length;
+  let h=`<div class="lesson">
+    <div class="lesson-header ${headerColors[ci]}">
+      <h2><span class="badge">${les.badge}</span>${les.tab}: ${les.title}</h2>
+      <p>${les.subtitle}</p>
+    </div>
+    <div class="section-title st-chart">📊 Grammar Chart</div>
+    <div class="chart-wrap">${les.chart}</div>
+    <div class="section-title st-theory">📖 Language Notes</div>
+    <div class="theory-box">${les.theory}</div>`;
+  let kh=`<div class="key-lesson"><h3>${les.tab}: ${les.title}</h3>`;
+  les.sections.forEach(s=>{
+    if(s.type==='mc'){
+      h+=`<div class="section-title st-exercises">✏️ Exercises</div>`;
+      s.questions.forEach((q,qi)=>{
+        h+=`<div class="q-block ${qColors[ci]}"><p class="qtext">${qi+1}. ${q.q}</p><div class="opts">`;
+        q.opts.forEach((o,oi)=>{h+=`<div class="opt"><span class="circ"></span><span class="lt">${L[oi]}.</span> ${o}</div>`});
+        h+=`</div></div>`;
+        kh+=`<div class="ki"><span class="kn">${qi+1}.</span><span class="ka">${L[q.ans]}</span> — <span class="ke">${q.opts[q.ans]}</span></div>`;
+      });
+    }
+  });
+  h+=`</div>`;kh+=`</div>`;
+  ct.innerHTML+=h;kg.innerHTML+=kh;
+});
+</script>
+</body>
+</html>

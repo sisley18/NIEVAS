@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Diagnostic Test — A1–A2 English — PRINT VERSION</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 15mm 18mm 15mm;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Inter',sans-serif;
+    color:#1a2332;
+    background:#fff;
+    padding:30px 40px;
+    line-height:1.6;
+  }
+
+  /* ——— Header ——— */
+  .header{
+    text-align:center;
+    border-bottom:3px solid #5a3fd6;
+    padding-bottom:18px;
+    margin-bottom:20px;
+  }
+  .header h1{
+    font-size:1.6em;
+    font-weight:800;
+    color:#5a3fd6;
+  }
+  .header p{
+    color:#555;
+    font-size:.92em;
+    margin-top:4px;
+  }
+
+  /* ——— Student info ——— */
+  .student-info{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+    border:2px solid #e0d7f7;
+    border-radius:10px;
+    padding:14px 18px;
+    background:#faf8ff;
+  }
+  .student-info label{
+    font-weight:600;
+    font-size:.9em;
+    color:#5a3fd6;
+  }
+  .student-info .field{
+    flex:1;
+    min-width:180px;
+  }
+  .student-info .line{
+    display:block;
+    border-bottom:1.5px solid #bbb;
+    margin-top:4px;
+    height:22px;
+  }
+
+  /* ——— Instructions ——— */
+  .instructions{
+    background:#f0faf9;
+    border:1px solid #b2e0db;
+    border-radius:8px;
+    padding:12px 16px;
+    margin-bottom:22px;
+    font-size:.88em;
+    color:#0d7a70;
+  }
+  .instructions strong{color:#0d9488;}
+
+  /* ——— Questions ——— */
+  .question-block{
+    page-break-inside:avoid;
+    margin-bottom:16px;
+    padding:12px 16px;
+    border-left:4px solid #5a3fd6;
+    background:#faf8ff;
+    border-radius:0 8px 8px 0;
+  }
+  .question-block .q-number{
+    font-weight:800;
+    color:#5a3fd6;
+    font-size:.88em;
+    display:inline-block;
+    min-width:28px;
+  }
+  .question-block .q-text{
+    font-weight:600;
+    font-size:.95em;
+    margin-bottom:8px;
+    line-height:1.5;
+  }
+  .options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4px 20px;
+  }
+  .option{
+    font-size:.9em;
+    padding:3px 0 3px 4px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .option .circle{
+    display:inline-block;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    border:2px solid #5a3fd6;
+    flex-shrink:0;
+  }
+  .option .letter{
+    font-weight:700;
+    color:#5a3fd6;
+    min-width:16px;
+  }
+
+  /* ——— Answer Key ——— */
+  .answer-key{
+    page-break-before:always;
+    margin-top:30px;
+    border-top:3px solid #0d9488;
+    padding-top:20px;
+  }
+  .answer-key h2{
+    text-align:center;
+    color:#0d9488;
+    font-size:1.3em;
+    margin-bottom:16px;
+  }
+  .key-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:6px 20px;
+  }
+  .key-item{
+    font-size:.88em;
+    padding:4px 8px;
+    border-radius:6px;
+    background:#f0faf9;
+    display:flex;
+    gap:6px;
+  }
+  .key-item .kn{font-weight:700;color:#5a3fd6;min-width:22px}
+  .key-item .ka{font-weight:700;color:#0d9488}
+  .key-item .ke{color:#666;font-size:.85em}
+
+  /* ——— Print button ——— */
+  .print-btn{
+    display:block;
+    margin:0 auto 30px;
+    padding:12px 36px;
+    background:linear-gradient(135deg,#5a3fd6,#7c5ce8);
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    font-weight:700;
+    font-size:1em;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    box-shadow:0 4px 15px rgba(90,63,214,.3);
+  }
+  .print-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(90,63,214,.4)}
+
+  /* ——— Footer ——— */
+  .print-footer{
+    text-align:center;
+    color:#999;
+    font-size:.78em;
+    margin-top:30px;
+    border-top:1px solid #eee;
+    padding-top:10px;
+  }
+
+  @media print{
+    .print-btn{display:none!important}
+    body{padding:0}
+    .student-info{border-color:#ccc;background:#fff}
+    .question-block{background:#fff;border-left-color:#5a3fd6}
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+<div class="header">
+  <h1>📝 Diagnostic Test — A1–A2 English</h1>
+  <p>All 13 Topics · 26 Multiple-Choice Questions</p>
+</div>
+
+<div class="student-info">
+  <div class="field">
+    <label>Name:</label>
+    <span class="line"></span>
+  </div>
+  <div class="field">
+    <label>Date:</label>
+    <span class="line"></span>
+  </div>
+  <div class="field">
+    <label>Score:</label>
+    <span class="line"> / 26</span>
+  </div>
+</div>
+
+<div class="instructions">
+  <strong>Instructions:</strong> Read each question carefully and circle or mark the correct answer (A, B, C, or D). Only one answer is correct for each question. Good luck! 🍀
+</div>
+
+<!-- Questions generated from DIAGNOSTIC_TEST data -->
+<div id="questions">
+
+  <!-- Q1 — Colours -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">1.</span> 'My favourite colour ___ blue.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> am</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> are</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> is</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> be</div>
+    </div>
+  </div>
+
+  <!-- Q2 — Colours -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">2.</span> Choose the correct sentence:</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> I have a pencil red.</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> I have red a pencil.</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> I have a red pencil.</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Red pencil I have.</div>
+    </div>
+  </div>
+
+  <!-- Q3 — Numbers -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">3.</span> How do you write 25 in English?</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> Twentyfive</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> Twenty-five</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> Twenti five</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Twenty five</div>
+    </div>
+  </div>
+
+  <!-- Q4 — Numbers -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">4.</span> 'There are ___ days in a week.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> five</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> six</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> seven</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> eight</div>
+    </div>
+  </div>
+
+  <!-- Q5 — Days & Months -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">5.</span> Which month comes after March?</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> February</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> May</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> April</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> June</div>
+    </div>
+  </div>
+
+  <!-- Q6 — Days & Months -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">6.</span> Which day comes after Tuesday?</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> Monday</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> Wednesday</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> Thursday</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Friday</div>
+    </div>
+  </div>
+
+  <!-- Q7 — Classroom Objects -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">7.</span> Choose the classroom object:</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> Kitchen</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> Backpack</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> Bedroom</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Garden</div>
+    </div>
+  </div>
+
+  <!-- Q8 — Classroom Objects -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">8.</span> '___ me the book, please.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> Go</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> Listen</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> Pass</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Write</div>
+    </div>
+  </div>
+
+  <!-- Q9 — Classroom Language -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">9.</span> '___ your book to page 5.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> Listen</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> Open</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> Write</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Go</div>
+    </div>
+  </div>
+
+  <!-- Q10 — Classroom Language -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">10.</span> Choose the correct classroom instruction:</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> Not talk!</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> No talk!</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> Don't talk!</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Doesn't talk!</div>
+    </div>
+  </div>
+
+  <!-- Q11 — Personal Info -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">11.</span> 'What ___ your name?'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> am</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> are</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> is</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> be</div>
+    </div>
+  </div>
+
+  <!-- Q12 — Personal Info -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">12.</span> 'How old ___ you?'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> am</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> are</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> is</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> be</div>
+    </div>
+  </div>
+
+  <!-- Q13 — Emotions -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">13.</span> '___ are you?' 'I'm happy.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> What</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> Who</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> How</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> When</div>
+    </div>
+  </div>
+
+  <!-- Q14 — Emotions -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">14.</span> Choose the emotion:</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> Happy</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> Book</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> Run</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Table</div>
+    </div>
+  </div>
+
+  <!-- Q15 — Emotions -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">15.</span> 'She looks ___.' (she is smiling)</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> sad</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> angry</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> happy</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> tired</div>
+    </div>
+  </div>
+
+  <!-- Q16 — To Be -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">16.</span> 'I ___ a student.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> am</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> are</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> is</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> be</div>
+    </div>
+  </div>
+
+  <!-- Q17 — To Be -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">17.</span> 'They ___ from London.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> is</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> am</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> are</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> be</div>
+    </div>
+  </div>
+
+  <!-- Q18 — Have/Has -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">18.</span> '___ you have a pen?'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> Are</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> Is</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> Do</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Have</div>
+    </div>
+  </div>
+
+  <!-- Q19 — Have/Has -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">19.</span> 'She ___ a blue backpack.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> have</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> has</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> is have</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> are have</div>
+    </div>
+  </div>
+
+  <!-- Q20 — Articles -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">20.</span> 'I need ___ umbrella.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> a</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> an</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> the</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> —</div>
+    </div>
+  </div>
+
+  <!-- Q21 — Demonstratives -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">21.</span> 'Look at ___ birds over there!'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> this</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> that</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> these</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> those</div>
+    </div>
+  </div>
+
+  <!-- Q22 — Present Simple -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">22.</span> 'She ___ to school by bus every day.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> go</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> goes</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> going</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> gos</div>
+    </div>
+  </div>
+
+  <!-- Q23 — Present Continuous -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">23.</span> 'Look! They ___ football right now.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> play</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> plays</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> are playing</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> played</div>
+    </div>
+  </div>
+
+  <!-- Q24 — Past Simple -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">24.</span> 'We ___ a great time at the party last night.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> have</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> has</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> had</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> having</div>
+    </div>
+  </div>
+
+  <!-- Q25 — Past Simple -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">25.</span> 'She ___ to Paris last summer.'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> go</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> goes</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> went</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> going</div>
+    </div>
+  </div>
+
+  <!-- Q26 — Past Simple (was/were) -->
+  <div class="question-block">
+    <p class="q-text"><span class="q-number">26.</span> '___ you at the concert yesterday?'</p>
+    <div class="options">
+      <div class="option"><span class="circle"></span><span class="letter">A.</span> Are</div>
+      <div class="option"><span class="circle"></span><span class="letter">B.</span> Were</div>
+      <div class="option"><span class="circle"></span><span class="letter">C.</span> Do</div>
+      <div class="option"><span class="circle"></span><span class="letter">D.</span> Did</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="print-footer">
+  © 2026 · A1–A2 English Support Classes · Diagnostic Test
+</div>
+
+<!-- ====== ANSWER KEY (separate page) ====== -->
+<div class="answer-key">
+  <h2>🔑 Answer Key — Diagnostic Test</h2>
+  <div class="key-grid">
+    <div class="key-item"><span class="kn">1.</span> <span class="ka">C</span> — <span class="ke">is</span></div>
+    <div class="key-item"><span class="kn">2.</span> <span class="ka">C</span> — <span class="ke">I have a red pencil.</span></div>
+    <div class="key-item"><span class="kn">3.</span> <span class="ka">B</span> — <span class="ke">Twenty-five</span></div>
+    <div class="key-item"><span class="kn">4.</span> <span class="ka">C</span> — <span class="ke">seven</span></div>
+    <div class="key-item"><span class="kn">5.</span> <span class="ka">C</span> — <span class="ke">April</span></div>
+    <div class="key-item"><span class="kn">6.</span> <span class="ka">B</span> — <span class="ke">Wednesday</span></div>
+    <div class="key-item"><span class="kn">7.</span> <span class="ka">B</span> — <span class="ke">Backpack</span></div>
+    <div class="key-item"><span class="kn">8.</span> <span class="ka">C</span> — <span class="ke">Pass</span></div>
+    <div class="key-item"><span class="kn">9.</span> <span class="ka">B</span> — <span class="ke">Open</span></div>
+    <div class="key-item"><span class="kn">10.</span> <span class="ka">C</span> — <span class="ke">Don't talk!</span></div>
+    <div class="key-item"><span class="kn">11.</span> <span class="ka">C</span> — <span class="ke">is</span></div>
+    <div class="key-item"><span class="kn">12.</span> <span class="ka">B</span> — <span class="ke">are</span></div>
+    <div class="key-item"><span class="kn">13.</span> <span class="ka">C</span> — <span class="ke">How</span></div>
+    <div class="key-item"><span class="kn">14.</span> <span class="ka">A</span> — <span class="ke">Happy</span></div>
+    <div class="key-item"><span class="kn">15.</span> <span class="ka">C</span> — <span class="ke">happy</span></div>
+    <div class="key-item"><span class="kn">16.</span> <span class="ka">A</span> — <span class="ke">am</span></div>
+    <div class="key-item"><span class="kn">17.</span> <span class="ka">C</span> — <span class="ke">are</span></div>
+    <div class="key-item"><span class="kn">18.</span> <span class="ka">C</span> — <span class="ke">Do</span></div>
+    <div class="key-item"><span class="kn">19.</span> <span class="ka">B</span> — <span class="ke">has</span></div>
+    <div class="key-item"><span class="kn">20.</span> <span class="ka">B</span> — <span class="ke">an</span></div>
+    <div class="key-item"><span class="kn">21.</span> <span class="ka">D</span> — <span class="ke">those</span></div>
+    <div class="key-item"><span class="kn">22.</span> <span class="ka">B</span> — <span class="ke">goes</span></div>
+    <div class="key-item"><span class="kn">23.</span> <span class="ka">C</span> — <span class="ke">are playing</span></div>
+    <div class="key-item"><span class="kn">24.</span> <span class="ka">C</span> — <span class="ke">had</span></div>
+    <div class="key-item"><span class="kn">25.</span> <span class="ka">C</span> — <span class="ke">went</span></div>
+    <div class="key-item"><span class="kn">26.</span> <span class="ka">B</span> — <span class="ke">Were</span></div>
+  </div>
+  <div class="print-footer" style="margin-top:20px">
+    © 2026 · A1–A2 English Support Classes · Answer Key
+  </div>
+</div>
+
+</body>
+</html>
